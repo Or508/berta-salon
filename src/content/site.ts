@@ -60,9 +60,16 @@ export const chapters = [
  * Leave them unset rather than invent a salon that is not hers.
  */
 export const contact = {
-  phone: null,
-  whatsapp: null,
+  phone: "+1 (718) 607-2349",
+  /** Digits only, country code included, for tel: and wa.me. */
+  whatsapp: "17186072349",
   email: null,
   address: null,
   hours: null,
 } as const;
+
+export function whatsappHref(text?: string): string {
+  const base = `https://wa.me/${contact.whatsapp}`;
+  if (!text) return base;
+  return `${base}?text=${encodeURIComponent(text)}`;
+}

@@ -1,8 +1,9 @@
 import { useMemo, useState, type FormEvent } from "react";
 import { menu } from "../content/menu";
+import { whatsappHref } from "../content/site";
 import { formatPrice } from "../domain/price";
 
-type Ready = { text: string; mode: "shared" | "copied" | "ready" };
+type Ready = { text: string; mode: "whatsapp" | "shared" | "copied" | "ready" };
 
 function serviceLine(service: string): string {
   for (const category of menu) {
@@ -46,17 +47,15 @@ export function Booking({ initialService = "", sectionId = "book" }: Props) {
     }
   }
 
-  async function deliver(text: string) {
-    if (typeof navigator.share === "function") {
-      try {
-        await navigator.share({ title: "Berta salon — appointment request", text });
-        setReady({ text, mode: "shared" });
-        return;
-      } catch (error) {
-        if (error instanceof DOMException && error.name === "AbortError") return;
-      }
+  function deliver(text: string) {
+    const href = whatsappHref(text);
+    const opened = window.open(href, "_blank", "noopener,noreferrer");
+    if (opened) {
+      setReady({ text, mode: "whatsapp" });
+      return;
     }
-    await copyRequest(text);
+    window.location.assign(href);
+    setReady({ text, mode: "whatsapp" });
   }
 
   function onSubmit(event: FormEvent<HTMLFormElement>) {
@@ -82,8 +81,8 @@ export function Booking({ initialService = "", sectionId = "book" }: Props) {
             Ask for the chair.
           </h2>
           <p className="section-lead">
-            Leave a name, a number, and the service. On a phone the request opens the share sheet.
-            Otherwise it is copied, ready to send to the salon. Berta confirms the visit.
+            Leave a name, a number, and the service. The request opens in WhatsApp, ready to send.
+            Berta confirms the visit.
           </p>
         </div>
 
@@ -164,16 +163,18 @@ export function Booking({ initialService = "", sectionId = "book" }: Props) {
             </p>
           ) : null}
           <button className="booking__submit" type="submit">
-            Prepare request
+            Send on WhatsApp
           </button>
           {ready ? (
             <div className="booking__confirm" role="status">
               <p className="booking__confirm-title">
-                {ready.mode === "shared"
-                  ? "Shared."
-                  : ready.mode === "copied"
-                    ? "Copied. Send it to the salon."
-                    : "Your request is ready."}
+                {ready.mode === "whatsapp"
+                  ? "WhatsApp is open. Send the request."
+                  : ready.mode === "shared"
+                    ? "Shared."
+                    : ready.mode === "copied"
+                      ? "Copied. Send it to the salon."
+                      : "Your request is ready."}
               </p>
               <pre className="booking__slip">{ready.text}</pre>
               <button className="booking__copy" type="button" onClick={() => void copyRequest(ready.text)}>

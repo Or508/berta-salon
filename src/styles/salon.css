@@ -1552,6 +1552,35 @@ select.field__control optgroup {
 }
 
 /* ==========================================================
+   WhatsApp
+   ========================================================== */
+
+.whatsapp-bubble {
+  position: fixed;
+  right: max(1rem, env(safe-area-inset-right));
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  color: #fff;
+  background: #25d366;
+  border-radius: 50%;
+  box-shadow: 0 0.6rem 1.4rem rgba(24, 16, 12, 0.28);
+}
+
+.whatsapp-bubble svg {
+  width: 1.7rem;
+  height: 1.7rem;
+}
+
+.whatsapp-bubble:hover {
+  color: #fff;
+  background: #1ebe5d;
+}
+
+/* ==========================================================
    Motion
    ========================================================== */
 

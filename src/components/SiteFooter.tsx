@@ -1,5 +1,5 @@
 import { menu } from "../content/menu";
-import { brand, contact } from "../content/site";
+import { brand, contact, whatsappHref } from "../content/site";
 import { serviceHref, visitHref } from "../domain/routes";
 
 export function SiteFooter() {
@@ -31,7 +31,14 @@ export function SiteFooter() {
             <ul className="site-footer__list">
               {contact.address ? <li>{contact.address}</li> : null}
               {contact.hours ? <li>{contact.hours}</li> : null}
-              {contact.phone ? <li>{contact.phone}</li> : null}
+              {contact.phone ? (
+                <li>
+                  <a href={`tel:+${contact.whatsapp}`}>{contact.phone}</a>
+                </li>
+              ) : null}
+              <li>
+                <a href={whatsappHref()}>WhatsApp</a>
+              </li>
             </ul>
           ) : (
             <ul className="site-footer__list">

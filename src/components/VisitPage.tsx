@@ -15,7 +15,6 @@ export function VisitPage({ itemId }: Props) {
     contact.address,
     contact.hours,
     contact.phone,
-    contact.whatsapp,
     contact.email,
   ];
   const known = details.filter((value): value is string => Boolean(value));

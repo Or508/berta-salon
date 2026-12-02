@@ -9,6 +9,7 @@ import { SiteFooter } from "./components/SiteFooter";
 import { SiteHeader } from "./components/SiteHeader";
 import { StudioSplit } from "./components/StudioSplit";
 import { VisitPage } from "./components/VisitPage";
+import { WhatsAppBubble } from "./components/WhatsAppBubble";
 import { findMenuItem, menu } from "./content/menu";
 import { brand } from "./content/site";
 
@@ -127,6 +128,7 @@ export function App() {
         )}
       </main>
       <SiteFooter />
+      <WhatsAppBubble />
     </>
   );
 }

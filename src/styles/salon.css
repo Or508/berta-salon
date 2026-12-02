@@ -343,7 +343,7 @@ body.nav-open .nav-backdrop {
 .hero {
   position: relative;
   display: grid;
-  place-items: center;
+  place-items: center start;
   min-height: 100vh;
   min-height: 100svh;
   padding: calc(var(--header-h) + 3rem) var(--gutter) 7rem;
@@ -355,11 +355,15 @@ body.nav-open .nav-backdrop {
 
 .hero__photo {
   position: absolute;
-  inset: 0;
-  width: 100%;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: auto;
+  width: max(148%, calc(100svh * 16 / 9));
+  max-width: none;
   height: 100%;
   object-fit: cover;
-  object-position: 72% center;
+  object-position: right center;
   z-index: 0;
 }
 
@@ -368,22 +372,15 @@ body.nav-open .nav-backdrop {
   inset: 0;
   z-index: 1;
   background:
-    linear-gradient(180deg, rgba(24, 16, 12, 0.14) 0%, rgba(24, 16, 12, 0.04) 24%, rgba(24, 16, 12, 0.4) 36%, rgba(24, 16, 12, 0.4) 62%, rgba(24, 16, 12, 0.68) 100%),
-    rgba(24, 16, 12, 0.12);
+    linear-gradient(90deg, rgba(24, 16, 12, 0.46) 0%, rgba(24, 16, 12, 0.2) 40%, rgba(24, 16, 12, 0.04) 68%, rgba(24, 16, 12, 0.18) 100%),
+    linear-gradient(180deg, rgba(24, 16, 12, 0.08) 0%, rgba(24, 16, 12, 0.04) 34%, rgba(24, 16, 12, 0.58) 100%);
 }
 
-@media (min-width: 900px) and (min-aspect-ratio: 3/2) {
+@media (max-width: 700px) {
   .hero__photo {
-    inset: 0 auto 0 -3%;
-    width: 125%;
-    max-width: none;
-    object-position: left center;
-  }
-
-  .hero__shade {
-    background:
-      linear-gradient(180deg, rgba(24, 16, 12, 0.14) 0%, rgba(24, 16, 12, 0.06) 46%, rgba(24, 16, 12, 0.62) 100%),
-      radial-gradient(ellipse 22% 46% at 82% 40%, rgba(24, 16, 12, 0) 0%, rgba(24, 16, 12, 0) 45%, rgba(24, 16, 12, 0.3) 100%);
+    left: 0;
+    width: 100%;
+    object-position: 64% 36%;
   }
 }
 
@@ -405,9 +402,10 @@ body.nav-open .nav-backdrop {
 .hero__inner {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  max-width: 100%;
-  text-align: center;
+  align-items: flex-start;
+  max-width: 58vw;
+  margin-left: var(--gutter);
+  text-align: left;
 }
 
 .hero .eyebrow {
@@ -419,7 +417,7 @@ body.nav-open .nav-backdrop {
 .hero__title {
   margin: clamp(1rem, 2.5vw, 2rem) 0 0;
   font-family: var(--font-display);
-  font-size: var(--step-hero);
+  font-size: clamp(3.6rem, 15vw, 12.5rem);
   font-weight: 460;
   font-variation-settings: "opsz" 144;
   line-height: 0.8;
@@ -750,7 +748,7 @@ body.nav-open .nav-backdrop {
 .tile__kicker {
   margin-top: auto;
   padding-top: 2.5rem;
-  color: var(--sage-light);
+  color: var(--paper);
 }
 
 .tile__title {

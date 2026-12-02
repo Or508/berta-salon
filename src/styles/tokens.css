@@ -1,0 +1,103 @@
+:root {
+  /* Paper */
+  --paper: #f5efe4;
+  --paper-deep: #ece4d4;
+  --cream: #fbf7ee;
+  --blush: #f0e6dc;
+
+  /* Ink and chocolate */
+  --ink: #231a14;
+  --chocolate: #4a2e20;
+  --cocoa: #6b4a38;
+  --field: #2b1b13;
+  --field-raised: #36231a;
+  --on-field: #f5efe4;
+  --on-field-soft: rgba(245, 239, 228, 0.74);
+  --on-field-rule: rgba(245, 239, 228, 0.24);
+
+  /* Sage */
+  --sage: #56694f;
+  --sage-mid: #7d9273;
+  --sage-light: #b4c4a8;
+  --sage-wash: #e3e5d5;
+
+  /* Whisper accents from the board */
+  --lilac: #b7a3cf;
+  --teal: #5f9c97;
+
+  /* Lines */
+  --rule: rgba(35, 26, 20, 0.16);
+  --rule-strong: rgba(35, 26, 20, 0.42);
+  --leader: rgba(74, 46, 32, 0.38);
+
+  /* Focus */
+  --focus: var(--sage);
+  --focus-halo: var(--cream);
+
+  /* Type */
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-text: "Outfit", "Segoe UI", system-ui, sans-serif;
+
+  --step--2: 0.72rem;
+  --step--1: 0.86rem;
+  --step-0: 1rem;
+  --step-1: 1.18rem;
+  --step-2: clamp(1.4rem, 1.2rem + 0.8vw, 1.75rem);
+  --step-3: clamp(1.9rem, 1.4rem + 2vw, 2.8rem);
+  --step-4: clamp(2.5rem, 1.6rem + 4vw, 4.75rem);
+  --step-hero: clamp(6.75rem, 4.5rem + 15vw, 21rem);
+
+  --track-kicker: 0.24em;
+
+  /* Space */
+  --gutter: clamp(1.25rem, 4.5vw, 4.5rem);
+  --section: clamp(5rem, 11vw, 10rem);
+  --measure: 36rem;
+  --page-max: 88rem;
+  --header-h: 72px;
+
+  /* Motion */
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --fast: 180ms;
+  --slow: 420ms;
+}
+
+html {
+  background: var(--paper);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-text);
+  font-weight: 340;
+  font-size: var(--step-0);
+  line-height: 1.6;
+  color: var(--ink);
+  background: var(--paper);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+
+::selection {
+  background: var(--sage-wash);
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 6px var(--focus-halo);
+}
+
+.hero,
+.booking {
+  --focus: var(--sage-light);
+  --focus-halo: var(--field);
+}
+
+.hero ::selection,
+.booking ::selection {
+  background: var(--sage-light);
+  color: var(--field);
+}

@@ -67,7 +67,8 @@ export const menu: readonly MenuCategory[] = [
     id: "treatments",
     title: "Treatments",
     kicker: "Care",
-    summary: "Smoothing and conditioning. The board leaves these open until the hair is seen.",
+    summary:
+      "Smoothing and conditioning. The board leaves these open until the hair is seen. “Botox” on the collagen line is the board’s name for that hair treatment, not a medical injection.",
     items: [
       { id: "keratin", name: "Keratin treatment", price: consultation },
       { id: "collagen", name: "Collagen treatment", detail: "Botox", price: consultation },

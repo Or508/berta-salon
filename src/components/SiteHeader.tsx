@@ -14,13 +14,38 @@ export function SiteHeader() {
     document.body.classList.add("nav-open");
     document.body.style.top = `-${lockedY.current}px`;
 
+    const covered = document.querySelectorAll<HTMLElement>(
+      "main, .site-footer, .whatsapp-bubble, .skip, .wordmark, .book-link",
+    );
+    covered.forEach((element) => element.setAttribute("inert", ""));
+
+    const nav = document.getElementById("site-nav");
+    const toggle = document.querySelector<HTMLButtonElement>(".nav-toggle");
+    nav?.querySelector<HTMLAnchorElement>("a")?.focus();
+
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setOpen(false);
+      if (event.key === "Escape") {
+        setOpen(false);
+        return;
+      }
+      if (event.key !== "Tab" || !nav || !toggle) return;
+      const items = [toggle, ...nav.querySelectorAll<HTMLElement>("a")];
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (!first || !last) return;
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
     };
 
     document.addEventListener("keydown", onKey);
     return () => {
       document.removeEventListener("keydown", onKey);
+      covered.forEach((element) => element.removeAttribute("inert"));
       const href = pendingHref.current;
       const y = lockedY.current;
       pendingHref.current = null;
@@ -30,6 +55,7 @@ export function SiteHeader() {
       requestAnimationFrame(() => {
         if (!href) {
           window.scrollTo(0, y);
+          toggle?.focus();
           return;
         }
         if (isPageHref(href)) {
@@ -79,7 +105,8 @@ export function SiteHeader() {
       <button
         className="nav-backdrop"
         type="button"
-        tabIndex={open ? 0 : -1}
+        tabIndex={-1}
+        aria-hidden={open ? undefined : true}
         aria-label="Close menu"
         onClick={() => setOpen(false)}
       />

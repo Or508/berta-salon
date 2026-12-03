@@ -8,7 +8,7 @@ export function WhatsAppBubble() {
       target="_blank"
       rel="noopener noreferrer"
     >
-      <span className="visually-hidden">WhatsApp {contact.phone}</span>
+      <span className="visually-hidden">WhatsApp {contact.phone}, opens in a new tab</span>
       <svg viewBox="0 0 24 24" aria-hidden="true">
         <path
           fill="currentColor"

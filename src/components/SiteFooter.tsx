@@ -1,6 +1,7 @@
+import { policies } from "../content/legal";
 import { menu } from "../content/menu";
 import { brand, contact, whatsappHref } from "../content/site";
-import { serviceHref, visitHref } from "../domain/routes";
+import { policyHref, serviceHref, visitHref, type PolicyId } from "../domain/routes";
 
 export function SiteFooter() {
   return (
@@ -37,7 +38,10 @@ export function SiteFooter() {
                 </li>
               ) : null}
               <li>
-                <a href={whatsappHref()}>WhatsApp</a>
+                <a href={whatsappHref()} target="_blank" rel="noopener noreferrer">
+                  WhatsApp
+                  <span className="visually-hidden"> (opens in a new tab)</span>
+                </a>
               </li>
             </ul>
           ) : (
@@ -49,7 +53,18 @@ export function SiteFooter() {
           )}
         </div>
       </div>
-      <p className="site-footer__legal">Berta. Prices from the salon board.</p>
+      <div className="site-footer__base">
+        <p className="site-footer__legal">
+          Berta. Prices from the salon board. A request is not a confirmed appointment.
+        </p>
+        <nav className="site-footer__policies" aria-label="Policies">
+          {(Object.keys(policies) as PolicyId[]).map((id) => (
+            <a key={id} href={policyHref(id)}>
+              {policies[id].label}
+            </a>
+          ))}
+        </nav>
+      </div>
     </footer>
   );
 }

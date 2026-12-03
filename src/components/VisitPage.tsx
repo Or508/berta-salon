@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { findMenuItem } from "../content/menu";
 import { brand, contact } from "../content/site";
 import { formatPrice, isConsultation } from "../domain/price";
@@ -11,13 +12,21 @@ type Props = { itemId: string | null };
 
 export function VisitPage({ itemId }: Props) {
   const chosen = itemId ? findMenuItem(itemId) : null;
-  const details: (string | null)[] = [
-    contact.address,
-    contact.hours,
-    contact.phone,
-    contact.email,
-  ];
-  const known = details.filter((value): value is string => Boolean(value));
+  const details: { key: string; node: ReactNode }[] = [];
+  if (contact.address) details.push({ key: "address", node: contact.address });
+  if (contact.hours) details.push({ key: "hours", node: contact.hours });
+  if (contact.phone) {
+    details.push({
+      key: "phone",
+      node: <a href={`tel:+${contact.whatsapp}`}>{contact.phone}</a>,
+    });
+  }
+  if (contact.email) {
+    details.push({
+      key: "email",
+      node: <a href={`mailto:${contact.email}`}>{contact.email}</a>,
+    });
+  }
 
   return (
     <>
@@ -53,10 +62,10 @@ export function VisitPage({ itemId }: Props) {
         <p className="visit-line__text" id="visit-line-text">
           Appointments are confirmed by the salon.
         </p>
-        {known.length ? (
+        {details.length ? (
           <ul className="visit-line__list">
-            {known.map((value) => (
-              <li key={value}>{value}</li>
+            {details.map((detail) => (
+              <li key={detail.key}>{detail.node}</li>
             ))}
           </ul>
         ) : null}

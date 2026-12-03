@@ -2,6 +2,7 @@ import { useMemo, useState, type FormEvent } from "react";
 import { menu } from "../content/menu";
 import { whatsappHref } from "../content/site";
 import { formatPrice } from "../domain/price";
+import { policyHref } from "../domain/routes";
 
 type Ready = { text: string; mode: "whatsapp" | "shared" | "copied" | "ready" };
 
@@ -37,6 +38,8 @@ export function Booking({ initialService = "", sectionId = "book" }: Props) {
   const [ready, setReady] = useState<Ready | null>(null);
 
   const groups = useMemo(() => menu, []);
+  const errorId = `${sectionId}-error`;
+  const describedBy = error ? errorId : undefined;
 
   async function copyRequest(text: string) {
     try {
@@ -47,18 +50,13 @@ export function Booking({ initialService = "", sectionId = "book" }: Props) {
     }
   }
 
-  function deliver(text: string) {
-    const href = whatsappHref(text);
+  function openWhatsApp(href: string, text: string) {
     const opened = window.open(href, "_blank", "noopener,noreferrer");
-    if (opened) {
-      setReady({ text, mode: "whatsapp" });
-      return;
-    }
-    window.location.assign(href);
+    if (!opened) window.location.assign(href);
     setReady({ text, mode: "whatsapp" });
   }
 
-  function onSubmit(event: FormEvent<HTMLFormElement>) {
+  async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const nextName = name.trim();
     const nextPhone = phone.trim();
@@ -69,7 +67,21 @@ export function Booking({ initialService = "", sectionId = "book" }: Props) {
     }
     setError("");
     const text = buildRequest(nextName, nextPhone, service, note);
-    void deliver(text);
+    try {
+      const response = await fetch("/api/appointments", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name: nextName, phone: nextPhone, service, note }),
+      });
+      const payload = (await response.json()) as { whatsappUrl?: string; error?: string };
+      if (!response.ok || !payload.whatsappUrl) {
+        setError(payload.error ?? "The salon could not keep this request.");
+        return;
+      }
+      openWhatsApp(payload.whatsappUrl, text);
+    } catch {
+      openWhatsApp(whatsappHref(text), text);
+    }
   }
 
   return (
@@ -81,7 +93,7 @@ export function Booking({ initialService = "", sectionId = "book" }: Props) {
             Ask for the chair.
           </h2>
           <p className="section-lead">
-            Leave a name, a number, and the service. The request opens in WhatsApp, ready to send.
+            Leave a name, a number, and the service. The salon keeps the request, then WhatsApp opens so you can send it.
             Berta confirms the visit.
           </p>
         </div>
@@ -96,7 +108,10 @@ export function Booking({ initialService = "", sectionId = "book" }: Props) {
               id={`${sectionId}-name`}
               name="name"
               autoComplete="name"
+              maxLength={80}
               value={name}
+              aria-invalid={error ? true : undefined}
+              aria-describedby={describedBy}
               onChange={(event) => setName(event.target.value)}
               required
             />
@@ -112,7 +127,10 @@ export function Booking({ initialService = "", sectionId = "book" }: Props) {
               type="tel"
               autoComplete="tel"
               inputMode="tel"
+              maxLength={30}
               value={phone}
+              aria-invalid={error ? true : undefined}
+              aria-describedby={describedBy}
               onChange={(event) => setPhone(event.target.value)}
               required
             />
@@ -126,6 +144,8 @@ export function Booking({ initialService = "", sectionId = "book" }: Props) {
               id={`${sectionId}-service`}
               name="service"
               value={service}
+              aria-invalid={error ? true : undefined}
+              aria-describedby={describedBy}
               onChange={(event) => setService(event.target.value)}
               required
             >
@@ -153,15 +173,22 @@ export function Booking({ initialService = "", sectionId = "book" }: Props) {
               id={`${sectionId}-note`}
               name="note"
               rows={4}
+              maxLength={500}
               value={note}
               onChange={(event) => setNote(event.target.value)}
             />
           </div>
           {error ? (
-            <p className="form-error" role="alert">
+            <p className="form-error" id={errorId} role="alert">
               {error}
             </p>
           ) : null}
+          <p className="booking__fine">
+            Sending this is a request, not a confirmed appointment. “& up” and “Upon consultation” are not a
+            final price. <a href={policyHref("terms")}>Terms</a>
+            {" · "}
+            <a href={policyHref("privacy")}>Privacy</a>
+          </p>
           <button className="booking__submit" type="submit">
             Send on WhatsApp
           </button>

@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Booking } from "./components/Booking";
 import { Chapters } from "./components/Chapters";
 import { Hero } from "./components/Hero";
+import { LegalPage } from "./components/LegalPage";
 import { PriceMenu } from "./components/PriceMenu";
 import { ServiceMosaic } from "./components/ServiceMosaic";
 import { ServicePage } from "./components/ServicePage";
@@ -10,20 +11,24 @@ import { SiteHeader } from "./components/SiteHeader";
 import { StudioSplit } from "./components/StudioSplit";
 import { VisitPage } from "./components/VisitPage";
 import { WhatsAppBubble } from "./components/WhatsAppBubble";
+import { policies } from "./content/legal";
 import { findMenuItem, menu } from "./content/menu";
 import { brand } from "./content/site";
+import { isPolicyId, type PolicyId } from "./domain/routes";
 
 /**
  * Hash routes, no library:
  *   #/services/<category id>  → service template (cuts, color, treatments, wax, makeup)
  *   #/visit                   → visit template
  *   #/visit/<item id>         → visit with that service selected
+ *   #/privacy #/terms #/accessibility
  * Any other hash is an anchor on the home page.
  */
 type Route =
   | { page: "home" }
   | { page: "service"; id: string }
-  | { page: "visit"; itemId: string | null };
+  | { page: "visit"; itemId: string | null }
+  | { page: "policy"; id: PolicyId };
 type View = { route: Route; target: string | null; seq: number };
 
 function parseRoute(hash: string): Route | null {
@@ -32,6 +37,8 @@ function parseRoute(hash: string): Route | null {
     const itemId = visit[1];
     return { page: "visit", itemId: itemId && findMenuItem(itemId) ? itemId : null };
   }
+  const policy = /^#\/(privacy|terms|accessibility)$/.exec(hash);
+  if (policy && isPolicyId(policy[1])) return { page: "policy", id: policy[1] };
   const match = /^#\/services\/([a-z0-9-]+)$/.exec(hash);
   if (match && menu.some((category) => category.id === match[1])) {
     return { page: "service", id: match[1] };
@@ -94,6 +101,10 @@ export function App() {
       document.title = chosen ? `Berta — ${chosen.item.name}` : "Berta — Visit";
       return;
     }
+    if (route.page === "policy") {
+      document.title = `Berta — ${policies[route.id].label}`;
+      return;
+    }
     document.title = brand.title;
   }, [route]);
 
@@ -107,7 +118,7 @@ export function App() {
 
   return (
     <>
-      <a className="skip" href={route.page === "home" ? "#studio" : "#content"}>
+      <a className="skip" href="#content">
         Skip to content
       </a>
       <SiteHeader />
@@ -116,6 +127,8 @@ export function App() {
           <ServicePage categoryId={route.id} key={route.id} />
         ) : route.page === "visit" ? (
           <VisitPage itemId={route.itemId} />
+        ) : route.page === "policy" ? (
+          <LegalPage id={route.id} key={route.id} />
         ) : (
           <>
             <Hero />

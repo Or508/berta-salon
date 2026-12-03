@@ -46,7 +46,7 @@ export const chapters = [
   {
     index: "02",
     title: "Highlights and correction are not the same job.",
-    text: "Partial and full highlights begin at $150. A color toner is $60. Corrective color is a range, $160 to $210, because the hair has to be read before anyone names a finish.",
+    text: "Partial highlights begin at $100, and full highlights at $150. A color toner is $60. Corrective color is a range, $160 to $210, because the hair has to be read before anyone names a finish.",
   },
   {
     index: "03",

@@ -50,7 +50,7 @@ export const menu: readonly MenuCategory[] = [
     items: [
       { id: "full-color", name: "Full color & style", price: from(80) },
       { id: "touch-up", name: "Color touch-up", price: from(60) },
-      { id: "partial-highlights", name: "Partial highlights", price: from(150) },
+      { id: "partial-highlights", name: "Partial highlights", price: from(100) },
       { id: "full-highlights", name: "Full highlights", price: from(150) },
       { id: "perm", name: "Perm", price: from(100) },
       { id: "toner", name: "Color toner", price: exact(60) },

@@ -52,18 +52,19 @@ export async function login(req: Request, res: Response): Promise<void> {
   failures.delete(key);
 
   const token = jwt.sign({ role: "manager" }, secret(), { expiresIn: `${tokenHours}h` });
+  const secure = req.secure;
   res.cookie(cookieName, token, {
     httpOnly: true,
     sameSite: "lax",
-    secure: process.env.NODE_ENV === "production",
+    secure,
     path: "/",
     maxAge: tokenHours * 60 * 60 * 1000,
   });
   res.json({ ok: true });
 }
 
-export function logout(_req: Request, res: Response): void {
-  res.clearCookie(cookieName, { path: "/" });
+export function logout(req: Request, res: Response): void {
+  res.clearCookie(cookieName, { path: "/", secure: req.secure, sameSite: "lax" });
   res.json({ ok: true });
 }
 

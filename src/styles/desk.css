@@ -1,0 +1,114 @@
+.desk {
+  width: min(100% - 2rem, 72rem);
+  margin: 2.5rem auto 5rem;
+}
+
+.desk__top,
+.desk__who,
+.desk__edit {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.desk__top {
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: end;
+  gap: 1rem;
+}
+
+.desk__login {
+  display: grid;
+  gap: 0.7rem;
+  max-width: 24rem;
+  margin-top: 1.5rem;
+}
+
+.desk__counts {
+  display: flex;
+  gap: 1rem;
+  margin: 1.6rem 0;
+}
+
+.desk__counts p {
+  margin: 0;
+  min-width: 9rem;
+  padding: 1rem 1.1rem;
+  background: var(--paper);
+  border: 1px solid color-mix(in srgb, var(--chocolate) 18%, transparent);
+}
+
+.desk__counts strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: var(--step-3);
+  font-weight: 460;
+  color: var(--chocolate);
+}
+
+.desk__counts span,
+.desk__meta {
+  color: var(--cocoa);
+  font-size: var(--step--1);
+}
+
+.desk__filters {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.6rem 1rem;
+  align-items: center;
+  max-width: 32rem;
+  margin-bottom: 1.4rem;
+}
+
+.desk__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 1rem;
+}
+
+.desk__card {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 1.4rem;
+  padding: 1.2rem;
+  background: var(--paper);
+  border: 1px solid color-mix(in srgb, var(--chocolate) 18%, transparent);
+}
+
+.desk__who h2,
+.desk__who p {
+  margin: 0;
+}
+
+.desk__who h2 {
+  font-family: var(--font-display);
+  font-size: var(--step-2);
+  font-weight: 460;
+  color: var(--chocolate);
+}
+
+.desk__note {
+  white-space: pre-wrap;
+}
+
+.desk__text-button {
+  background: none;
+  border: 0;
+  padding: 0.4rem 0;
+  font: inherit;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--chocolate);
+  cursor: pointer;
+}
+
+@media (max-width: 720px) {
+  .desk__card,
+  .desk__filters {
+    grid-template-columns: 1fr;
+  }
+}

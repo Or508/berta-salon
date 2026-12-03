@@ -16,13 +16,20 @@ function serviceLine(service: string): string {
   return service;
 }
 
-function buildRequest(name: string, phone: string, service: string, note: string): string {
+function buildRequest(
+  name: string,
+  phone: string,
+  service: string,
+  note: string,
+  preferredAt: string,
+): string {
   const lines = [
     "Berta salon — appointment request",
     `Name: ${name}`,
     `Phone: ${phone}`,
     `Service: ${serviceLine(service)}`,
   ];
+  if (preferredAt) lines.push(`Preferred time: ${preferredAt.replace("T", " ")}`);
   if (note.trim()) lines.push(`Note: ${note.trim()}`);
   return lines.join("\n");
 }
@@ -34,6 +41,7 @@ export function Booking({ initialService = "", sectionId = "book" }: Props) {
   const [phone, setPhone] = useState("");
   const [service, setService] = useState(initialService);
   const [note, setNote] = useState("");
+  const [preferredAt, setPreferredAt] = useState("");
   const [error, setError] = useState("");
   const [ready, setReady] = useState<Ready | null>(null);
 
@@ -66,12 +74,12 @@ export function Booking({ initialService = "", sectionId = "book" }: Props) {
       return;
     }
     setError("");
-    const text = buildRequest(nextName, nextPhone, service, note);
+    const text = buildRequest(nextName, nextPhone, service, note, preferredAt);
     try {
       const response = await fetch("/api/appointments", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name: nextName, phone: nextPhone, service, note }),
+        body: JSON.stringify({ name: nextName, phone: nextPhone, service, note, preferredAt }),
       });
       const payload = (await response.json()) as { whatsappUrl?: string; error?: string };
       if (!response.ok || !payload.whatsappUrl) {
@@ -93,8 +101,8 @@ export function Booking({ initialService = "", sectionId = "book" }: Props) {
             Ask for the chair.
           </h2>
           <p className="section-lead">
-            Leave a name, a number, and the service. The salon keeps the request, then WhatsApp opens so you can send it.
-            Berta confirms the visit.
+            Leave a name, a number, and the service. A preferred time is optional. The salon keeps the request, then
+            WhatsApp opens so you can send it. Berta confirms the visit.
           </p>
         </div>
 
@@ -163,6 +171,19 @@ export function Booking({ initialService = "", sectionId = "book" }: Props) {
               ))}
               <option value="Not sure yet">Not sure yet</option>
             </select>
+          </div>
+          <div className="field">
+            <label className="field__label" htmlFor={`${sectionId}-when`}>
+              Preferred time
+            </label>
+            <input
+              className="field__control"
+              id={`${sectionId}-when`}
+              name="preferredAt"
+              type="datetime-local"
+              value={preferredAt}
+              onChange={(event) => setPreferredAt(event.target.value)}
+            />
           </div>
           <div className="field">
             <label className="field__label" htmlFor={`${sectionId}-note`}>

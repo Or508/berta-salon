@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Booking } from "./components/Booking";
+import { Desk } from "./components/Desk";
 import { Chapters } from "./components/Chapters";
 import { Hero } from "./components/Hero";
 import { LegalPage } from "./components/LegalPage";
@@ -28,10 +29,12 @@ type Route =
   | { page: "home" }
   | { page: "service"; id: string }
   | { page: "visit"; itemId: string | null }
-  | { page: "policy"; id: PolicyId };
+  | { page: "policy"; id: PolicyId }
+  | { page: "desk" };
 type View = { route: Route; target: string | null; seq: number };
 
 function parseRoute(hash: string): Route | null {
+  if (hash === "#/desk") return { page: "desk" };
   const visit = /^#\/visit(?:\/([a-z0-9-]+))?$/.exec(hash);
   if (visit) {
     const itemId = visit[1];
@@ -105,6 +108,10 @@ export function App() {
       document.title = `Berta — ${policies[route.id].label}`;
       return;
     }
+    if (route.page === "desk") {
+      document.title = "Berta — Desk";
+      return;
+    }
     document.title = brand.title;
   }, [route]);
 
@@ -123,7 +130,9 @@ export function App() {
       </a>
       <SiteHeader />
       <main id="content" ref={mainRef} tabIndex={-1}>
-        {route.page === "service" ? (
+        {route.page === "desk" ? (
+          <Desk />
+        ) : route.page === "service" ? (
           <ServicePage categoryId={route.id} key={route.id} />
         ) : route.page === "visit" ? (
           <VisitPage itemId={route.itemId} />
@@ -141,7 +150,7 @@ export function App() {
         )}
       </main>
       <SiteFooter />
-      <WhatsAppBubble />
+      {route.page === "desk" ? null : <WhatsAppBubble />}
     </>
   );
 }

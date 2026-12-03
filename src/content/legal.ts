@@ -49,7 +49,7 @@ export const policies: Record<PolicyId, Policy> = {
         blocks: [
           {
             kind: "p",
-            text: "The booking form asks for your name, your phone number, a service from the board, and an optional note. Do not send medical details, a payment card, or someone else’s information.",
+            text: "The booking form asks for your name, your phone number, a service from the board, an optional preferred time, and an optional note. Do not send medical details, a payment card, or someone else’s information.",
           },
         ],
       },
@@ -67,7 +67,7 @@ export const policies: Record<PolicyId, Policy> = {
         blocks: [
           {
             kind: "p",
-            text: "When the salon’s own server accepts the form, it keeps a copy of the name, phone number, service, and note so the salon can answer the request. If that server is not available, the form still opens WhatsApp and the site keeps no copy.",
+            text: "When the salon’s own server accepts the form, it keeps a copy of the name, phone number, service, preferred time, and note so the salon can answer the request. The salon’s desk is closed with a password and is not part of the public site. If that server is not available, the form still opens WhatsApp and the site keeps no copy.",
           },
           {
             kind: "p",
